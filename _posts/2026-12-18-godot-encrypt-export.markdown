@@ -10,11 +10,14 @@ Godot导出加密版本需要自己编译导出模板，这里介绍下我在Mac
 ## 准备工作
 
 - 下载Godot源码，从github上克隆或者下载你本地使用的Godot版本
-```
+
+```bash
 git clone git@github.com:godotengine/godot.git -b 4.8
 ```
+
 - 安装scons、vulkan_sdk、d3d12_sdk、mingw-w64 d3d和mingw用于交叉编译成windows版本
-```
+
+```bash
 brew install scons
 
 # 注意，安装完后打开安装目录版本号目录下的MaintenanceTool.app，勾选metal更新
@@ -27,13 +30,13 @@ brew install mingw-w64
 
 - 生成Encryption Key
 
-```
+```bash
 openssl rand -hex 32
 ```
 
 ## 编译export_template
 
-```
+```bash
 # 指定Encryption Key，在执行编译的终端内执行
 export SCRIPT_AES256_ENCRYPTION_KEY="xxxxxx"
 
